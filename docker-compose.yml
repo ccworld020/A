@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ALL:
+    image: a:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      # 强烈不建议把媒体目录和 config.toml 放在同一个 ./ALL 目录下！
+      # 正确做法应该是分开，结构更清晰，也避免误操作
+      - ./Media:/app/Media:rw           # 媒体文件目录
+
+    # 如果你确实只有一套配置，也可以用下面这种更常见的写法：
+    # - ./config:/app/config:ro         # 整个配置目录挂载，推荐
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s   # 很多应用冷启动要 30~60 秒，建议给足时间
+
+    restart: unless-stopped   # 强烈建议加上，容器崩溃自动重启

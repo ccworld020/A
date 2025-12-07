@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统计功能测试</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/jquery-3.6.0.min.js" defer></script>
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>统计功能测试</h1>
+        <button class="btn btn-primary" onclick="testStats()">测试统计API</button>
+        <div id="statsResult" class="mt-3"></div>
+    </div>
+
+    <script>
+        async function testStats() {
+            try {
+                const result = document.getElementById('statsResult');
+                result.innerHTML = '<div class="alert alert-info">正在加载统计数据...</div>';
+
+                const stats = await publicApiRequest('/public/stats');
+                console.log('统计数据:', stats);
+
+                let html = '<div class="alert alert-success">统计数据加载成功！</div>';
+                html += '<div class="card mt-3"><div class="card-body">';
+
+                if (stats && stats.overall) {
+                    html += '<h5>整体统计</h5>';
+                    html += '<ul class="list-group list-group-flush">';
+                    html += `<li class="list-group-item">总文件数: ${stats.overall.total_files}</li>`;
+                    html += `<li class="list-group-item">视频文件: ${stats.overall.video_files}</li>`;
+                    html += `<li class="list-group-item">图片文件: ${stats.overall.image_files}</li>`;
+                    html += `<li class="list-group-item">其他文件: ${stats.overall.other_files}</li>`;
+                    html += `<li class="list-group-item">总大小: ${stats.overall.total_size} bytes</li>`;
+                    html += '</ul>';
+                }
+
+                if (stats && stats.by_category && stats.by_category.length > 0) {
+                    html += '<h5 class="mt-3">按分类统计</h5>';
+                    stats.by_category.forEach(cat => {
+                        html += `<div class="card mt-2"><div class="card-body">`;
+                        html += `<h6>${cat.category_name}</h6>`;
+                        html += `<p>总文件数: ${cat.total_files}, 视频: ${cat.video_files}, 图片: ${cat.image_files}, 其他: ${cat.other_files}, 大小: ${cat.total_size} bytes</p>`;
+                        html += '</div></div>';
+                    });
+                }
+
+                html += '</div></div>';
+                result.innerHTML = html;
+
+            } catch (error) {
+                document.getElementById('statsResult').innerHTML =
+                    '<div class="alert alert-danger">加载统计数据失败: ' + error.message + '</div>';
+                console.error('统计测试失败:', error);
+            }
+        }
+    </script>
+</body>
+</html>

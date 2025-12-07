@@ -1,0 +1,160 @@
+# Rust build artifacts
+target/
+# Cargo.lock - needed for reproducible builds in Docker
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.orig
+*.rej
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.stackdump
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+README_STATS.md
+*.md
+docs/
+
+# Docker and containerization files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+docker-compose.override.yml
+
+# CI/CD and deployment files
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+Jenkinsfile
+Dockerfile.ci
+deploy.sh
+
+# Database files and schemas
+DDL.SQL
+*.sql
+migrations/
+
+# Frontend assets (not needed in Rust backend container)
+HTML/
+
+# Test files and directories
+tests/
+test_stats_api.js
+*_test.rs
+*.test
+coverage/
+.nyc_output/
+*.profraw
+
+# Logs and debug files
+*.log
+logs/
+*.log.*
+debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Media files (large files that shouldn't be in container)
+Media/
+
+# Temporary and cache files
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+*.cache
+.ruby-version
+.bundle/
+
+# Configuration files (will be mounted at runtime)
+# config.toml - needed for Dockerfile as template
+
+# Dependency directories
+node_modules/
+vendor/
+.bundle/
+.yarn/
+
+# Environment and secrets
+.env
+.env.*
+.env.local
+.env.production
+.env.test
+.env.development
+.env.staging
+secrets/
+*.key
+*.pem
+*.crt
+*.p12
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+Pipfile.lock
+
+# Build artifacts and distributions
+dist/
+build/
+target/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Backup files
+*.tar.gz
+*.zip
+*.7z
+backup/
+backups/
+
+# License and legal files (optional - uncomment if not needed)
+# LICENSE*
+# COPYING*
+# AUTHORS*
+# CONTRIBUTORS*
+
+# Performance and profiling files
+*.prof
+*.perf
+perf.data*
+
+# Rust specific
+Cargo.lock.bak
+rustfmt.toml
+clippy.toml
+
+# Miscellaneous
+*.tgz
+*.tar
+*.deb
+*.rpm

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签文件展示</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="fonts/google-fonts-inter-poppins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="animated-background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-folder-fill"></i> 文件管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories-show.html">
+                            <i class="bi bi-folder"></i> 分类展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-show.html">
+                            <i class="bi bi-tags"></i> 标签展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-house"></i> 进入系统
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="container-fluid main-container">
+        <!-- 页面标题区域 -->
+        <div class="page-hero-section">
+            <div class="hero-background-glow"></div>
+            <div class="hero-content">
+                <a href="tags-show.html" class="back-button">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>返回标签云</span>
+                </a>
+                <div class="tag-header-info">
+                    <div class="tag-icon-wrapper">
+                        <i class="bi bi-tag-fill tag-icon" id="tagIcon"></i>
+                    </div>
+                    <div class="tag-title-wrapper">
+                        <h1 class="page-hero-title" id="tagName">
+                            <span class="title-text">标签文件</span>
+                            <span class="title-underline"></span>
+                        </h1>
+                        <p class="page-hero-subtitle" id="fileCount">
+                            <i class="bi bi-hourglass-split"></i>
+                            <span>正在加载文件数据...</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-container">
+            <div class="loading-animation-wrapper">
+                <div class="spinner-orb">
+                    <div class="orb-core"></div>
+                    <div class="orb-ring orb-ring-1"></div>
+                    <div class="orb-ring orb-ring-2"></div>
+                    <div class="orb-ring orb-ring-3"></div>
+                </div>
+                <div class="loading-particles">
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                </div>
+            </div>
+            <p class="loading-text">
+                <span class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </p>
+        </div>
+
+        <!-- 文件容器 -->
+        <div id="filesContainer" class="files-container" style="display: none;">
+            <!-- Masonry sizing elements for responsive layout -->
+            <div class="grid-sizer"></div>
+            <div class="gutter-sizer"></div>
+            <!-- 文件卡片将通过 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-content">
+                <div class="empty-icon-wrapper">
+                    <div class="empty-icon-glow"></div>
+                    <i class="bi bi-inbox empty-icon"></i>
+                </div>
+                <h3 class="empty-title">暂无文件</h3>
+                <p class="empty-text">该标签下还没有文件，快去上传一些吧！</p>
+                <a href="tags-show.html" class="empty-action-btn">
+                    <i class="bi bi-arrow-left"></i>
+                    返回标签云
+                </a>
+            </div>
+        </div>
+
+        <!-- 分页 -->
+        <nav id="paginationContainer" class="pagination-container" style="display: none;">
+            <!-- 三区域连接效果 -->
+            <div class="pagination-connector"></div>
+            <div class="connector-nodes">
+                <div class="connector-node node-1"></div>
+                <div class="connector-node node-2"></div>
+                <div class="connector-node node-3"></div>
+            </div>
+            <div class="connector-sparks">
+                <div class="spark spark-1"></div>
+                <div class="spark spark-2"></div>
+                <div class="spark spark-3"></div>
+            </div>
+            <div class="region-bridge bridge-left"></div>
+            <div class="region-bridge bridge-right"></div>
+
+            <!-- 装饰性背景元素 -->
+            <div class="pagination-background-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+                <div class="decoration-wave wave-1"></div>
+                <div class="decoration-wave wave-2"></div>
+            </div>
+
+            <div class="pagination-artistic-wrapper">
+                <!-- 左侧信息面板 -->
+                <div class="pagination-info-panel">
+                    <div class="info-glow-effect"></div>
+                    <div class="info-content">
+                        <div class="info-icon-wrapper">
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                        </div>
+                        <div class="info-text">
+                            <span id="tagPaginationInfo" class="pagination-stats">共 0 个文件，第 1 / 1 页</span>
+                            <div class="info-subtitle">探索更多精彩内容</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中间分页导航 -->
+                <div class="pagination-nav-section">
+                    <div class="pagination-nav-wrapper">
+                        <ul class="pagination-artistic" id="pagination">
+                </ul>
+                        <!-- 分页导航装饰 -->
+                        <div class="nav-decoration-left"></div>
+                        <div class="nav-decoration-right"></div>
+                    </div>
+                </div>
+
+                <!-- 右侧跳转面板 -->
+                <div class="pagination-jumper-panel">
+                    <div class="jumper-glow-effect"></div>
+                    <div class="jumper-content">
+                        <div class="jumper-icon-wrapper">
+                            <i class="bi bi-rocket-takeoff-fill"></i>
+                        </div>
+                        <div class="jumper-input-section">
+                            <span class="jumper-label" title="使用键盘快捷键: ← → 切换页面, Home/End 跳转首页/末页">快速跳转</span>
+                            <div class="input-wrapper">
+                                <input type="number" id="tagPageInput" class="page-input-artistic" min="1" placeholder="页码" title="输入页码后按回车或点击跳转">
+                                <button class="btn-jumper-artistic" onclick="jumpToTagPage()" title="跳转到指定页面">
+                                    <i class="bi bi-arrow-right-circle-fill"></i>
+                                    <span>前往</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部装饰线条 -->
+            <div class="pagination-footer-decoration">
+                <div class="decoration-line"></div>
+                <div class="decoration-dots">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 文件预览模态框 -->
+    <div class="modal fade" id="filePreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered file-preview-dialog">
+            <div class="modal-content file-preview-modal">
+                <div class="modal-header">
+                    <div class="modal-header-content">
+                        <div class="modal-title-wrapper">
+                            <i class="bi bi-file-earmark modal-title-icon"></i>
+                            <h5 class="modal-title" id="previewFileName"></h5>
+                        </div>
+                        <button type="button" class="btn-close-custom" data-bs-dismiss="modal" data-dismiss="modal" aria-label="关闭">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body" id="filePreviewContent">
+                    <!-- 预览内容 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!-- Masonry 相关库 -->
+    <script src="js/masonry.pkgd.min.js"></script>
+    <script src="js/imagesloaded.pkgd.min.js"></script>
+    <script src="js/packery.pkgd.min.js"></script>
+    <script src="js/draggabilly.pkgd.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // 等待所有脚本加载完成后初始化
+        window.addEventListener('load', function() {
+            // 修复Bootstrap模态框焦点管理问题
+            if (typeof $ !== 'undefined') {
+                $('.modal').on('hide.bs.modal', function(e) {
+                    var modal = $(this);
+                    // 立即处理焦点，避免aria-hidden警告
+                    if (modal.has(document.activeElement).length > 0) {
+                        // 尝试找到触发模态框的按钮并聚焦到它
+                        var modalId = modal.attr('id');
+                        var triggerBtn = $('[data-bs-target="#' + modalId + '"], [data-target="#' + modalId + '"], [href="#' + modalId + '"]').first();
+                        if (triggerBtn.length > 0) {
+                            triggerBtn.focus();
+                        } else {
+                            // 如果找不到触发按钮，将焦点移出模态框
+                            document.activeElement.blur();
+                        }
+                    }
+                });
+                console.log('Modal focus management initialized for tag-files');
+            }
+
+            // 初始化页面
+            if (typeof window.initTagFilesPage === 'function') {
+                try {
+                    console.log('开始调用 initTagFilesPage 函数');
+                    window.initTagFilesPage();
+                    console.log('initTagFilesPage 函数调用完成');
+                } catch (error) {
+                    console.error('初始化页面失败:', error);
+                    const loadingState = document.getElementById('loadingState');
+                    const emptyState = document.getElementById('emptyState');
+                    if (loadingState) loadingState.style.display = 'none';
+                    if (emptyState) {
+                        emptyState.style.display = 'block';
+                        const emptyText = emptyState.querySelector('.empty-text');
+                        if (emptyText) {
+                            emptyText.textContent = `初始化失败: ${error.message}`;
+                        }
+                    }
+                }
+            } else {
+                console.error('initTagFilesPage 函数未定义');
+                const emptyState = document.getElementById('emptyState');
+                if (emptyState) {
+                    emptyState.style.display = 'block';
+                    const emptyText = emptyState.querySelector('.empty-text');
+                    if (emptyText) {
+                        emptyText.textContent = '页面初始化失败，缺少必要函数';
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,565 @@
+<!--
+    文件管理系统 - 首页
+    使用Masonry.js v4.2.2优化的多布局展示系统
+
+    基于Masonry官方文档优化特性：
+    - 元素大小设置（Element Sizing）- 使用.grid-sizer和.gutter-sizer
+    - 百分比定位（percentPosition）- 响应式布局友好
+    - 水平顺序排列（horizontalOrder）- 杂志布局专用
+    - 交错动画（stagger）- 流畅的视觉效果
+    - 事件监听（layoutComplete等）- 更好的交互反馈
+
+    支持四种布局模式：
+    - 瀑布流布局：自适应排列，经典Pinterest风格，fitWidth自适应
+    - 卡片流布局：固定列宽，紧凑现代化设计
+    - 画廊布局：较大间距，突出展示效果
+    - 杂志式布局：水平顺序排列，艺术化展示
+
+    本地化：所有外部资源已放置在HTML对应文件夹中
+    - Bootstrap CSS: HTML/css/bootstrap.min.css
+    - Bootstrap JS: HTML/js/bootstrap.bundle.min.js
+    - Masonry JS: HTML/js/masonry.pkgd.min.js
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="现代化文件管理系统 - 支持瀑布流、网格布局、智能筛选">
+    <meta name="robots" content="index, follow">
+    <!-- DNS预解析优化 - 已本地化，所有资源无需外部DNS预解析 -->
+    <title>文件管理系统 - 首页</title>
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="css/bootstrap.min.css" as="style">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/index-inline.css" as="style">
+
+    <!-- 字体已本地化，无需外部预连接 -->
+
+    <!-- 样式表加载 - 按优先级顺序 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/index-inline.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="fonts/google-fonts-inter-poppins.css" rel="stylesheet">
+
+    <!-- 预加载关键JavaScript库 -->
+    <link rel="preload" href="js/jquery-3.6.0.min.js" as="script">
+    <link rel="preload" href="js/bootstrap.bundle.min.js" as="script">
+    <link rel="preload" href="js/masonry.pkgd.min.js" as="script">
+    <link rel="preload" href="js/app.js" as="script">
+
+    <!-- 优化资源加载顺序 - 核心库优先加载 -->
+    <script src="js/jquery-3.6.0.min.js" defer></script>
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <!-- Masonry 相关库需要先加载 -->
+    <script src="js/masonry.pkgd.min.js" defer></script>
+    <script src="js/imagesloaded.pkgd.min.js" defer></script>
+    <script src="js/packery.pkgd.min.js" defer></script>
+    <script src="js/draggabilly.pkgd.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+    <!-- 内联样式已提取到 css/index-inline.css 文件中 -->
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="animated-background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-folder-fill"></i> 文件管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="bi bi-house-fill"></i> 首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories-show.html">
+                            <i class="bi bi-folder"></i> 分类展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-show.html">
+                            <i class="bi bi-tags"></i> 标签展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-box-arrow-in-right"></i> 进入系统
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="container-fluid main-container">
+        <!-- 页面标题区域 -->
+        <div class="page-hero-section">
+            <div class="hero-background-glow"></div>
+            <div class="hero-content">
+                <div class="tag-header-info">
+                    <div class="tag-icon-wrapper">
+                        <i class="bi bi-files tag-icon"></i>
+                    </div>
+                    <div class="tag-title-wrapper">
+                        <h1 class="page-hero-title">
+                            <span class="title-text">文件浏览</span>
+                            <span class="title-underline"></span>
+                        </h1>
+                        <p class="page-hero-subtitle" id="fileCount">
+                            <i class="bi bi-hourglass-split"></i>
+                            <span>正在加载文件数据...</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息展示区域 -->
+        <div class="stats-section" id="statsSection" style="display: none;">
+            <div class="stats-container">
+                <!-- 统计区域背景装饰 -->
+                <div class="stats-bg-decoration">
+                    <div class="stats-bg-circle stats-bg-circle-1"></div>
+                    <div class="stats-bg-circle stats-bg-circle-2"></div>
+                    <div class="stats-bg-circle stats-bg-circle-3"></div>
+                </div>
+
+                <div class="stats-header">
+                    <div class="stats-title-wrapper">
+                        <div class="stats-title-icon">
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+                        <h2 class="stats-title">
+                            <span class="stats-title-text">文件统计</span>
+                            <span class="stats-title-glow"></span>
+                        </h2>
+                    </div>
+                    <div class="stats-toggle">
+                        <button class="btn btn-stats-toggle" onclick="toggleStatsDetail()">
+                            <div class="toggle-content">
+                                <span class="toggle-text">展开详情</span>
+                                <i class="bi bi-chevron-down toggle-icon"></i>
+                            </div>
+                            <div class="toggle-glow"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-overview">
+                    <!-- 主要统计卡片 -->
+                    <div class="stat-card stat-card-primary total-files">
+                        <div class="stat-card-bg">
+                            <div class="stat-card-gradient"></div>
+                            <div class="stat-card-shine"></div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-icon-wrapper">
+                                <div class="stat-icon-bg">
+                                    <i class="bi bi-files stat-icon"></i>
+                                </div>
+                                <div class="stat-icon-ripple"></div>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalFilesCount">
+                                    <span class="number-value">-</span>
+                                    <div class="number-glow"></div>
+                                </div>
+                                <div class="stat-label">总文件数</div>
+                                <div class="stat-trend">
+                                    <span class="trend-indicator">📊</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-border"></div>
+                    </div>
+
+                    <div class="stat-card stat-card-video video-files">
+                        <div class="stat-card-bg">
+                            <div class="stat-card-gradient"></div>
+                            <div class="stat-card-shine"></div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-icon-wrapper">
+                                <div class="stat-icon-bg">
+                                    <i class="bi bi-camera-video stat-icon"></i>
+                                </div>
+                                <div class="stat-icon-ripple"></div>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="videoFilesCount">
+                                    <span class="number-value">-</span>
+                                    <div class="number-glow"></div>
+                                </div>
+                                <div class="stat-label">视频文件</div>
+                                <div class="stat-trend">
+                                    <span class="trend-indicator">🎬</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-border"></div>
+                    </div>
+
+                    <div class="stat-card stat-card-image image-files">
+                        <div class="stat-card-bg">
+                            <div class="stat-card-gradient"></div>
+                            <div class="stat-card-shine"></div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-icon-wrapper">
+                                <div class="stat-icon-bg">
+                                    <i class="bi bi-images stat-icon"></i>
+                                </div>
+                                <div class="stat-icon-ripple"></div>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="imageFilesCount">
+                                    <span class="number-value">-</span>
+                                    <div class="number-glow"></div>
+                                </div>
+                                <div class="stat-label">图片文件</div>
+                                <div class="stat-trend">
+                                    <span class="trend-indicator">🖼️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-border"></div>
+                    </div>
+
+                    <div class="stat-card stat-card-other other-files">
+                        <div class="stat-card-bg">
+                            <div class="stat-card-gradient"></div>
+                            <div class="stat-card-shine"></div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-icon-wrapper">
+                                <div class="stat-icon-bg">
+                                    <i class="bi bi-file-earmark-text stat-icon"></i>
+                                </div>
+                                <div class="stat-icon-ripple"></div>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="otherFilesCount">
+                                    <span class="number-value">-</span>
+                                    <div class="number-glow"></div>
+                                </div>
+                                <div class="stat-label">其他文档</div>
+                                <div class="stat-trend">
+                                    <span class="trend-indicator">📄</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-border"></div>
+                    </div>
+
+                    <div class="stat-card stat-card-size total-size">
+                        <div class="stat-card-bg">
+                            <div class="stat-card-gradient"></div>
+                            <div class="stat-card-shine"></div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-icon-wrapper">
+                                <div class="stat-icon-bg">
+                                    <i class="bi bi-hdd-network stat-icon"></i>
+                                </div>
+                                <div class="stat-icon-ripple"></div>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalSizeDisplay">
+                                    <span class="number-value">-</span>
+                                    <div class="number-glow"></div>
+                                </div>
+                                <div class="stat-label">总大小</div>
+                                <div class="stat-trend">
+                                    <span class="trend-indicator">💾</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-border"></div>
+                    </div>
+                </div>
+
+                <!-- 统计详情区域 -->
+                <div class="stats-detail" id="statsDetail" style="display: none;">
+                    <div class="stats-detail-header">
+                        <div class="detail-header-icon">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+                        <h3 class="detail-header-title">按分类统计</h3>
+                        <div class="detail-header-decoration"></div>
+                    </div>
+
+                    <div class="category-stats-container">
+                        <div class="category-stats-list" id="categoryStatsList">
+                            <div class="loading-placeholder">
+                                <div class="loading-animation">
+                                    <div class="loading-spinner">
+                                        <div class="spinner-ring"></div>
+                                        <div class="spinner-core"></div>
+                                    </div>
+                                    <div class="loading-text">
+                                        <i class="bi bi-hourglass-split"></i>
+                                        <span>正在加载分类统计...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选器区域 -->
+        <div class="filter-section">
+            <h2 class="filter-title">
+                <i class="bi bi-funnel"></i>
+                筛选条件
+            </h2>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-folder"></i> 分类
+                    </label>
+                    <select class="filter-select" id="categoryFilter" onchange="onCategoryChange()">
+                        <option value="">全部分类</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-collection"></i> Album
+                    </label>
+                    <select class="filter-select" id="albumFilter" onchange="onAlbumChange()">
+                        <option value="">全部Album</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-bookmark"></i> Subject
+                    </label>
+                    <select class="filter-select" id="subjectFilter" onchange="onSubjectChange()">
+                        <option value="">全部Subject</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-filetype"></i> 文件类型
+                    </label>
+                    <select class="filter-select" id="fileTypeFilter" onchange="onFileTypeChange()">
+                        <option value="">全部类型</option>
+                        <option value="image">图片</option>
+                        <option value="video">视频</option>
+                        <option value="other">其他文档</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-arrows-expand"></i> 文件大小
+                    </label>
+                    <select class="filter-select" id="sizeFilter" onchange="onSizeChange()">
+                        <option value="">全部大小</option>
+                        <option value="0-1MB">小于1MB</option>
+                        <option value="1MB-10MB">1MB - 10MB</option>
+                        <option value="10MB-100MB">10MB - 100MB</option>
+                        <option value="100MB-1GB">100MB - 1GB</option>
+                        <option value="1GB+">大于1GB</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-calendar"></i> 时间范围
+                    </label>
+                    <select class="filter-select" id="timeFilter" onchange="onTimeChange()">
+                        <option value="">全部时间</option>
+                        <option value="today">今天</option>
+                        <option value="week">最近一周</option>
+                        <option value="month">最近一月</option>
+                        <option value="year">最近一年</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="bi bi-sort"></i> 排序方式
+                    </label>
+                    <select class="filter-select" id="sortFilter" onchange="onSortChange()">
+                        <option value="name_asc">文件名正序</option>
+                        <option value="name_desc">文件名倒序</option>
+                        <option value="time_desc" selected>时间倒序</option>
+                        <option value="time_asc">时间正序</option>
+                        <option value="size_desc">大小倒序</option>
+                        <option value="size_asc">大小正序</option>
+                        <option value="type">文件类型</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <div class="layout-controls">
+                    <label class="filter-label">
+                        <i class="bi bi-layout-three-columns"></i> 布局
+                    </label>
+                    <div class="controls">
+                        <button class="control-btn active masonry-btn" data-mode="masonry" title="经典瀑布流">
+                            <div class="btn-crystal">
+                                <div class="btn-shine"></div>
+                                <div class="btn-glow"></div>
+                                <div class="btn-sparkle"></div>
+                                <span class="icon">🌊</span>
+                                <div class="btn-reflection"></div>
+                            </div>
+                            <div class="btn-label">瀑布流</div>
+                        </button>
+                        <button class="control-btn horizontal-btn" data-mode="horizontal" title="水平瀑布流">
+                            <div class="btn-crystal">
+                                <div class="btn-shine"></div>
+                                <div class="btn-glow"></div>
+                                <div class="btn-sparkle"></div>
+                                <span class="icon">🌅</span>
+                                <div class="btn-reflection"></div>
+                            </div>
+                            <div class="btn-label">水平流</div>
+                        </button>
+                        <button class="control-btn packery-btn" data-mode="packery" title="无缝填充布局">
+                            <div class="btn-crystal">
+                                <div class="btn-shine"></div>
+                                <div class="btn-glow"></div>
+                                <div class="btn-sparkle"></div>
+                                <span class="icon">💎</span>
+                                <div class="btn-reflection"></div>
+                            </div>
+                            <div class="btn-label">填充布局</div>
+                        </button>
+                        <button class="control-btn draggable-btn" data-mode="draggable" title="可拖拽自由排序">
+                            <div class="btn-crystal">
+                                <div class="btn-shine"></div>
+                                <div class="btn-glow"></div>
+                                <div class="btn-sparkle"></div>
+                                <span class="icon">✨</span>
+                                <div class="btn-reflection"></div>
+                            </div>
+                            <div class="btn-label">自由拖拽</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-filter btn-filter-primary" onclick="applyFilters()">
+                        <i class="bi bi-search"></i> 应用筛选
+                    </button>
+                    <button class="btn btn-filter btn-filter-secondary" onclick="resetFilters()">
+                        <i class="bi bi-arrow-clockwise"></i> 重置筛选
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-container">
+            <div class="loading-animation-wrapper">
+                <div class="spinner-orb">
+                    <div class="orb-core"></div>
+                    <div class="orb-ring orb-ring-1"></div>
+                    <div class="orb-ring orb-ring-2"></div>
+                    <div class="orb-ring orb-ring-3"></div>
+                </div>
+                <div class="loading-particles">
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                    <div class="particle-dot"></div>
+                </div>
+            </div>
+            <p class="loading-text">
+                <span class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </p>
+        </div>
+
+        <!-- 文件网格容器 -->
+        <main id="grid" class="grid"></main>
+
+
+        <!-- 无更多内容提示 -->
+        <div id="nomore">—— 已经到底啦 ——</div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-content">
+                <div class="empty-icon-wrapper">
+                    <div class="empty-icon-glow"></div>
+                    <i class="bi bi-files empty-icon"></i>
+                </div>
+                <h3 class="empty-title">暂无文件</h3>
+                <p class="empty-text">没有找到符合条件的文件，请尝试调整筛选条件</p>
+                <button class="empty-action-btn" onclick="resetFilters()">
+                    <i class="bi bi-arrow-clockwise"></i> 重置筛选
+                </button>
+            </div>
+        </div>
+
+        <!-- 分页 -->
+        <nav id="paginationContainer" class="pagination-container" style="display: none;">
+            <div class="pagination-wrapper">
+                <div class="pagination-info">
+                    <span id="paginationInfo">共 0 个文件，第 1 / 1 页</span>
+                </div>
+                <ul class="pagination justify-content-center" id="pagination">
+                </ul>
+                <div class="page-jumper">
+                    <span class="page-jumper-label">跳转到：</span>
+                    <input type="number" id="pageInput" class="page-input" min="1" placeholder="页码">
+                    <button class="btn btn-sm btn-filter-primary" onclick="jumpToPage()">跳转</button>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 文件预览模态框 -->
+    <div class="modal fade" id="filePreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered file-preview-dialog">
+            <div class="modal-content file-preview-modal">
+                <div class="modal-header">
+                    <div class="modal-header-content">
+                        <div class="modal-title-wrapper">
+                            <i class="bi bi-file-earmark modal-title-icon"></i>
+                            <h5 class="modal-title" id="previewFileName"></h5>
+                        </div>
+                        <button type="button" class="btn-close-custom" data-bs-dismiss="modal" aria-label="关闭">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body" id="filePreviewContent">
+                    <!-- 预览内容 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内联JavaScript已提取到 js/index-init.js 文件中 -->
+    <script src="js/index-init.js" defer></script>
+</body>
+</html>
+

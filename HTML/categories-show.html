@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分类展示 - 绚烂视觉</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="fonts/google-fonts-inter-poppins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="animated-background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-folder-fill"></i> 文件管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="categories-show.html">
+                            <i class="bi bi-folder"></i> 分类展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-show.html">
+                            <i class="bi bi-tags"></i> 标签展示
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-house"></i> 进入系统
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="container-fluid main-container">
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-container">
+            <div class="spinner-wrapper">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <p class="loading-text">正在加载分类数据...</p>
+        </div>
+
+        <!-- 分类网格容器 -->
+        <div id="categoriesGrid" class="categories-grid" style="display: none;">
+            <!-- 分类卡片将通过 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <i class="bi bi-folder-x"></i>
+            </div>
+            <h3 class="empty-title">暂无分类</h3>
+            <p class="empty-text">当前还没有分类数据</p>
+        </div>
+    </div>
+
+    <!-- 分类详情模态框 -->
+    <div class="modal fade" id="categoryDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content category-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-folder-fill"></i> 分类详情
+                    </h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="categoryDetailContent">
+                    <!-- 详情内容将通过 JavaScript 动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // 初始化导航栏功能和页面功能
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('初始化导航栏功能...');
+
+            // 确保导航栏折叠按钮在小屏幕上可以正常点击
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.getElementById('navbarNav');
+
+            if (navbarToggler && navbarCollapse) {
+                // 确保按钮有正确的样式
+                navbarToggler.style.position = 'relative';
+                navbarToggler.style.zIndex = '1040';
+
+                // 点击导航链接后自动关闭折叠菜单（移动端）
+                const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992) {
+                            setTimeout(() => {
+                                if (typeof $ !== 'undefined' && $.fn.collapse) {
+                                    $(navbarCollapse).collapse('hide');
+                                }
+                            }, 100);
+                        }
+                    });
+                });
+
+                // 点击外部区域关闭导航栏（移动端）
+                document.addEventListener('click', function(e) {
+                    if (window.innerWidth < 992) {
+                        const isClickInsideNav = e.target.closest('.navbar');
+                        if (!isClickInsideNav && navbarCollapse.classList.contains('show')) {
+                            if (typeof $ !== 'undefined' && $.fn.collapse) {
+                                $(navbarCollapse).collapse('hide');
+                            }
+                        }
+                    }
+                });
+
+                console.log('导航栏功能已初始化');
+            }
+
+            // 修复Bootstrap 4模态框焦点管理问题
+            if (typeof $ !== 'undefined') {
+                $('.modal').on('hide.bs.modal', function(e) {
+                    var modal = $(this);
+                    if (modal.has(document.activeElement).length > 0) {
+                        var modalId = modal.attr('id');
+                        var triggerBtn = $('[data-bs-target="#' + modalId + '"], [data-target="#' + modalId + '"], [href="#' + modalId + '"]').first();
+                        if (triggerBtn.length > 0) {
+                            triggerBtn.focus();
+                        } else {
+                            document.activeElement.blur();
+                        }
+                    }
+                });
+            }
+
+            console.log('Modal focus management initialized for categories-show');
+            initCategoriesShow();
+        });
+    </script>
+</body>
+</html>
+
