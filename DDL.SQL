@@ -10,6 +10,7 @@ CREATE TABLE `file` (
   `mime_type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'MIME类型',
   `data` json NOT NULL COMMENT '文件存储路径',
   `hash_md5` char(32) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'MD5哈希值，用于文件去重',
+  `hash_blake3` char(64) DEFAULT NULL COMMENT 'BLAKE3（64 hex）',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `deleted` tinyint unsigned NOT NULL DEFAULT '1' COMMENT '删除状态：1-文件存在，2-文件删除（最终回收站），0-永久删除（本地文件已删除）',
