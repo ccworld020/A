@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ALL:
+    image: a:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      # Strongly recommended NOT to put media directory and config.toml in the same ./ALL directory!
+      # Better practice is to separate them for clearer structure and avoid misoperations
+      - ./Media:/app/Media:rw           # Media files directory
+
+    # If you really only have one config, you can use this more common approach:
+    # - ./config:/app/config:ro         # Mount entire config directory, recommended
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s   # Many apps take 30~60 seconds for cold start, give enough time
+
+    restart: unless-stopped   # Strongly recommended, auto-restart on container crash

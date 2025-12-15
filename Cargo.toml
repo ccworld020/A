@@ -1,0 +1,80 @@
+[package]
+name = "A"
+version = "0.1.0"
+edition = "2024"
+description = "A web API server with authentication and file management"
+license = "MIT OR Apache-2.0"
+repository = ""
+keywords = ["api", "web", "file-management"]
+categories = ["web-programming"]
+
+[dependencies]
+# Web framework
+actix-web = { version = "4.9.0", features = ["macros"] }
+actix-cors = "0.7.0"
+actix-multipart = "0.6.1"
+actix-files = "0.6.6"
+futures-util = "0.3"
+
+# Additional futures utilities
+futures = "0.3"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+# Database
+sea-orm = { version = "1.1.7", features = ["sqlx-mysql", "runtime-tokio-rustls", "macros"] }
+sqlx    = { version = "0.8.2",  features = ["mysql", "runtime-tokio-rustls", "chrono", "tls-rustls"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Password hashing
+argon2 = "0.5"
+
+# JWT
+jsonwebtoken = "9.3.0"
+chrono = { version = "0.4.39", features = ["serde"] }
+
+# Validation
+validator = { version = "0.19", features = ["derive"] }
+
+# Error handling
+thiserror = "1.0"
+
+# Configuration
+toml = "0.8"
+urlencoding = "2.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-actix-web = "0.7"
+
+# File management dependencies
+dashmap = "6.1.0"
+uuid = { version = "1.12.1", features = ["v4", "serde"] }
+blake3 = "1.5.5"
+mime_guess = "2.0.5"
+rand = "0.8.5"
+
+# Image processing for thumbnails
+image = { version = "0.25.5", features = ["jpeg"] }
+
+# Encryption for thumbnails
+aes-gcm = "0.10.3"
+
+# System utilities
+num_cpus = "1.16.0"
+
+# Temporary file handling for video thumbnails
+tempfile = "3.15.0"
+
+# ZIP archive for bulk downloads
+zip = "2.2.2"
+
+# Directory traversal for cleanup
+walkdir = "2.5.0"
+
+# Base64 encoding/decoding
+base64 = "0.22.1"
